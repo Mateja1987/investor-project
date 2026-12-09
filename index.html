@@ -1,94 +1,61 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CryptoInvest Pro</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f0f5ff;
-  color: #12305a;
-  text-align: center;
-}
-header {
-  background: #12305a;
-  color: white;
-  padding: 25px;
-  font-size: 24px;
-  font-weight: bold;
-}
-.card {
-  background: white;
-  max-width: 450px;
-  margin: 60px auto;
-  padding: 35px 20px;
-  border-radius: 18px;
-  box-shadow: 0 5px 25px #0001;
-}
-button {
-  background: #1769e0;
-  color: white;
-  border: none;
-  padding: 16px 25px;
-  border-radius: 10px;
-  font-size: 17px;
-  cursor: pointer;
-}
-#status {
-  margin-top: 20px;
-  overflow-wrap: anywhere;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoInvest Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f5ff;
+      color: #12305a;
+    }
+    header {
+      background: #12305a;
+      color: white;
+      padding: 25px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 500px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 35px 20px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 5px 25px #0001;
+    }
+    appkit-button {
+      display: inline-block;
+      margin-top: 20px;
+    }
+    p {
+      color: #61728c;
+      line-height: 1.6;
+    }
+  </style>
 </head>
 <body>
+  <header>CryptoInvest Pro</header>
 
-<header>CryptoInvest Pro</header>
+  <main>
+    <div class="card">
+      <h1>Wallet verbinden</h1>
+      <p>Verbinde deine Trust Wallet sicher über Reown WalletConnect.</p>
 
-<div class="card">
-  <h1>Trust Wallet verbinden</h1>
-  <p>Verbinde deine Wallet sicher über WalletConnect.</p>
-  <button id="connect">Connect Wallet</button>
-  <div id="status">Noch nicht verbunden.</div>
-</div>
+      <appkit-button></appkit-button>
 
-<script src="https://cdn.reown.com/appkit/latest/wagmi.js"></script>
-<script>
-const projectId = "3d6a74d2ca8665b148db1b04fca1f5b7";
-const status = document.getElementById("status");
-const button = document.getElementById("connect");
+      <p>Du behältst jederzeit die Kontrolle über deine Wallet.</p>
+    </div>
+  </main>
 
-function start() {
-  if (!window.AppKit || typeof window.AppKit.createAppKit !== "function") {
-    status.textContent = "AppKit konnte nicht geladen werden. Bitte Internetverbindung prüfen.";
-    return;
-  }
-
-  const appKit = window.AppKit.createAppKit({
-    projectId: projectId,
-    networks: [
-      window.AppKit.mainnet,
-      window.AppKit.polygon,
-      window.AppKit.bsc
-    ],
-    metadata: {
-      name: "CryptoInvest Pro",
-      description: "Wallet Verbindung",
-      url: "https://mateja1987.github.io",
-      icons: []
-    }
-  });
-
-  button.addEventListener("click", () => {
-    appKit.open();
-  });
-
-  status.textContent = "Bereit zum Verbinden.";
-}
-
-start();
-</script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
