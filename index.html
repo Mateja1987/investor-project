@@ -5,12 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CryptoInvest Pro</title>
-
 <style>
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f1f6ff;
+  background: #f0f5ff;
   color: #12305a;
   text-align: center;
 }
@@ -24,7 +23,7 @@ header {
 .card {
   background: white;
   max-width: 450px;
-  margin: 70px auto;
+  margin: 60px auto;
   padding: 35px 20px;
   border-radius: 18px;
   box-shadow: 0 5px 25px #0001;
@@ -36,7 +35,6 @@ button {
   padding: 16px 25px;
   border-radius: 10px;
   font-size: 17px;
-  font-weight: bold;
   cursor: pointer;
 }
 #status {
@@ -45,43 +43,39 @@ button {
 }
 </style>
 </head>
-
 <body>
 
 <header>CryptoInvest Pro</header>
 
 <div class="card">
-  <h1>Connect your Wallet</h1>
-  <p>Verbinde deine Wallet sicher mit unserer Plattform.</p>
-
-  <button id="connect">
-    Trust Wallet verbinden
-  </button>
-
-  <div id="status">Wallet noch nicht verbunden.</div>
+  <h1>Trust Wallet verbinden</h1>
+  <p>Verbinde deine Wallet sicher über WalletConnect.</p>
+  <button id="connect">Connect Wallet</button>
+  <div id="status">Noch nicht verbunden.</div>
 </div>
 
-
-
+<script src="https://cdn.reown.com/appkit/latest/wagmi.js"></script>
 <script>
-const PROJECT_ID = "3d6a74d2ca8665b148db1b04fca1f5b7";
-
+const projectId = "3d6a74d2ca8665b148db1b04fca1f5b7";
 const status = document.getElementById("status");
 const button = document.getElementById("connect");
 
-try {
-  const appKit = window.AppKit.createAppKit({
-    projectId: PROJECT_ID,
+function start() {
+  if (!window.AppKit || typeof window.AppKit.createAppKit !== "function") {
+    status.textContent = "AppKit konnte nicht geladen werden. Bitte Internetverbindung prüfen.";
+    return;
+  }
 
+  const appKit = window.AppKit.createAppKit({
+    projectId: projectId,
     networks: [
       window.AppKit.mainnet,
       window.AppKit.polygon,
       window.AppKit.bsc
     ],
-
     metadata: {
       name: "CryptoInvest Pro",
-      description: "Secure Wallet Connection",
+      description: "Wallet Verbindung",
       url: "https://mateja1987.github.io",
       icons: []
     }
@@ -91,12 +85,10 @@ try {
     appKit.open();
   });
 
-  status.textContent = "Wallet-Verbindung bereit.";
-
-} catch (error) {
-  status.textContent = "Fehler: " + error.message;
+  status.textContent = "Bereit zum Verbinden.";
 }
-</script>
 
+start();
+</script>
 </body>
 </html>
